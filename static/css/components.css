@@ -1,0 +1,18 @@
+
+/* card grid */ 
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+/* mdui card upgrade */
+.card-grid > mdui-card > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card-grid > mdui-card > section {
+    padding: 12px;
+}
