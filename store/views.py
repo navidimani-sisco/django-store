@@ -5,4 +5,5 @@ from django.http import HttpResponse
 # Create your views here.
 
 def home(request):
-    return HttpResponse('Welcome to Django Store!')
+    # return HttpResponse('Welcome to Django Store!')
+    return render(request, 'home.html')

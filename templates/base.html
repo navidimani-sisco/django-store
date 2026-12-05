@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>فروشگاه نمونه |{% block title %}{% endblock %}</title>
+
+    <!-- mdui CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/mdui@2.1.5/mdui.css"
+    >
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+    {% include 'includes/navigation.html' %}
+
+    <main>
+        {% block main %}{% endblock %}
+    </main>
+    {% block aside %}{% endblock %}
+
+    {% include 'includes/footer.html' %}
+
+    <!-- mdui JavaScript -->
+    <script
+        src="https://unpkg.com/mdui@2.1.5/mdui.global.js"
+        defer
+    ></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
