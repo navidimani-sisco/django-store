@@ -23,7 +23,7 @@
     {% include 'includes/header.html' %}
     {% include 'includes/navigation.html' %}
 
-    <main>
+    <main class="{% block main_class %}{% endblock %}">
         {% block main %}{% endblock %}
     </main>
     {% block aside %}{% endblock %}

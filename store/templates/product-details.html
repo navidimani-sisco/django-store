@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block main_class %}page-layout-split{% endblock %}
+{% block main %}
+    <section class="product-media">
+        {% if product.image %}
+            <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+            >
+        {% else %}
+            <p>تصویری برای این محصول ثبت نشده است.</p>
+        {% endif %}
+    </section>
+
+    <section class="product-info">
+        <h1>{{ product.name }}</h1>
+
+        <mdui-divider></mdui-divider>
+
+        {% if product.description %}
+            <p>{{ product.description }}</p>
+        {% endif %}
+
+        <h2>{{ product.price }} تومان</h2>
+
+        {% if product.stock > 0 %}
+            <mdui-chip variant="assist">موجود</mdui-chip>
+        {% else %}
+            <mdui-chip variant="assist">ناموجود</mdui-chip>
+        {% endif %}
+
+        <p>تعداد موجودی: {{ product.stock }}</p>
+
+        <mdui-button
+            variant="text"
+            href="{% url 'store:catalog' %}"
+        >
+            بازگشت به فروشگاه
+        </mdui-button>
+    </section>
+{% endblock %}

@@ -7,7 +7,7 @@
 
     <div class="card-grid">
     {% for product in products %}
-        <mdui-card variant="filled">
+        <mdui-card variant="filled" href="{% url 'store:product_detail' product.pk %}">
             {% if product.image %}
                 <img
                     src="{{ product.image.url }}"

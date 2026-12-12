@@ -43,11 +43,11 @@ body > nav {
 
 body > main {
     grid-area: main;
-    background-color: palevioletred;
+    /* background-color: palevioletred; */
 }
 body > aside {
     grid-area: aside;
-    background-color: yellowgreen;
+    /* background-color: yellowgreen; */
 }
 
 body > footer {
@@ -66,4 +66,32 @@ body > footer {
         
         grid-template-rows: auto auto 1fr auto auto;
     }
+}
+
+/* spit Layout */
+
+main.page-layout-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    main.page-layout-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Product Details page */
+main.page-layout-split .product-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+}
+main.page-layout-split .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
