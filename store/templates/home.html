@@ -37,6 +37,41 @@
                     <p>محصولی برای نمایش وجود ندارد.</p>
                 {% endfor %}
             </div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <section class="product-section">
+        <h2>محصولات ویژه</h2>
+
+        <div class="swiper product-swiper">
+            <div class="swiper-wrapper">
+                {% for product in featured_products %}
+                    <div class="swiper-slide">
+                        <mdui-card variant="outlined"
+                            href="{% url 'store:product_detail' product.pk %}">
+
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}"
+                                    alt="{{ product.name }}">
+                            {% endif %}
+
+                            <section>
+                                <h3>{{ product.name }}</h3>
+                                <p>{{ product.description }}</p>
+                                <p>{{ product.price }} تومان</p>
+                                <mdui-button variant="filled">افزودن به سبد</mdui-button>
+                            </section>
+
+                        </mdui-card>
+                    </div>
+                {% empty %}
+                    <p>محصول ویژه‌ای برای نمایش وجود ندارد.</p>
+                {% endfor %}
+            </div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
         </div>
     </section>
 
@@ -66,7 +101,9 @@
                 {% empty %}
                     <p>محصولی برای نمایش وجود ندارد.</p>
                 {% endfor %}
-            </div>
+            </div>            
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
         </div>
     </section>
 {% endblock %}
@@ -79,6 +116,13 @@
             new Swiper(element, {
                 slidesPerView: 1.2,
                 spaceBetween: 16,
+
+                navigation: {
+                    nextEl: element.querySelector('.swiper-button-next'),
+                    prevEl: element.querySelector('.swiper-button-prev'),
+                },
+                
+                breakpointsBase: 'container',
                 breakpoints: {
                     576: {
                         slidesPerView: 2,
@@ -93,4 +137,9 @@
             });
         });
     </script>
+{% endblock %}
+
+
+{% block aside %}
+<aside>aside</aside>
 {% endblock %}
