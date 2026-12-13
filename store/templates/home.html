@@ -12,99 +12,17 @@
 {% block main %}
     <section class="product-section">
         <h2>جدیدترین محصولات</h2>
-
-        <div class="swiper product-swiper">
-            <div class="swiper-wrapper">
-                {% for product in latest_products %}
-                    <div class="swiper-slide">
-                        <mdui-card
-                            variant="outlined"
-                            href="{% url 'store:product_detail' product.pk %}"
-                        >
-                            {% if product.image %}
-                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                            {% endif %}
-
-                            <section>
-                                <h3>{{ product.name }}</h3>
-                                <p>{{ product.description }}</p>
-                                <p>{{ product.price }} تومان</p>
-                                <mdui-button variant="filled">افزودن به سبد</mdui-button>
-                            </section>
-                        </mdui-card>
-                    </div>
-                {% empty %}
-                    <p>محصولی برای نمایش وجود ندارد.</p>
-                {% endfor %}
-            </div>
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
-        </div>
+        {% include 'includes/product-swiper.html' with products=latest_products %}
     </section>
 
     <section class="product-section">
         <h2>محصولات ویژه</h2>
-
-        <div class="swiper product-swiper">
-            <div class="swiper-wrapper">
-                {% for product in featured_products %}
-                    <div class="swiper-slide">
-                        <mdui-card variant="outlined"
-                            href="{% url 'store:product_detail' product.pk %}">
-
-                            {% if product.image %}
-                                <img src="{{ product.image.url }}"
-                                    alt="{{ product.name }}">
-                            {% endif %}
-
-                            <section>
-                                <h3>{{ product.name }}</h3>
-                                <p>{{ product.description }}</p>
-                                <p>{{ product.price }} تومان</p>
-                                <mdui-button variant="filled">افزودن به سبد</mdui-button>
-                            </section>
-
-                        </mdui-card>
-                    </div>
-                {% empty %}
-                    <p>محصول ویژه‌ای برای نمایش وجود ندارد.</p>
-                {% endfor %}
-            </div>
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
-        </div>
+        {% include 'includes/product-swiper.html' with products=featured_products %}        
     </section>
 
     <section class="product-section">
         <h2>ارزان‌ترین محصولات</h2>
-
-        <div class="swiper product-swiper">
-            <div class="swiper-wrapper">
-                {% for product in cheapest_products %}
-                    <div class="swiper-slide">
-                        <mdui-card
-                            variant="outlined"
-                            href="{% url 'store:product_detail' product.pk %}"
-                        >
-                            {% if product.image %}
-                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                            {% endif %}
-
-                            <section>
-                                <h3>{{ product.name }}</h3>
-                                <p>{{ product.description }}</p>
-                                <p>{{ product.price }} تومان</p>
-                                <mdui-button variant="filled">افزودن به سبد</mdui-button>
-                            </section>
-                        </mdui-card>
-                    </div>
-                {% empty %}
-                    <p>محصولی برای نمایش وجود ندارد.</p>
-                {% endfor %}
-            </div>            
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
-        </div>
+        {% include 'includes/product-swiper.html' with products=cheapest_products %}
     </section>
 {% endblock %}
 
