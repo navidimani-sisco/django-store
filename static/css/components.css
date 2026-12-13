@@ -38,6 +38,18 @@
     cursor: default;
 }
 
+.product-thumbs .swiper-scrollbar {
+    position: relative;
+    margin-top: 12px;
+    height: 4px;
+    background: rgb(var(--mdui-color-surface-variant));
+}
+
+.product-thumbs .swiper-scrollbar-drag {
+    background: rgb(var(--mdui-color-primary));
+    cursor: grab;
+}
+
 /* mdui card upgrade */
 mdui-card > img {
     width: 100%;

@@ -3,13 +3,66 @@
 
 {% block title %}{{ product.name }}{% endblock %}
 
+{% block extra_head %}
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+{% endblock %}
+
 {% block main_class %}page-layout-split{% endblock %}
 {% block main %}
     <section class="product-media">
-        <img
-            src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.png' %}{% endif %}"
-            alt="{{ product.name }}"
-        >
+
+        <!-- Main Gallery -->
+        <div class="swiper product-gallery">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                    <img
+                        src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.png' %}{% endif %}"
+                        alt="{{ product.name }}"
+                    >
+                </div>
+
+                {% for item in product.images.all %}
+                    <div class="swiper-slide">
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ product.name }}"
+                        >
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <!-- Thumbnail Gallery -->
+        {% if product.images.exists %}
+            <div class="swiper product-thumbs">
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide">
+                        <img
+                            src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.png' %}{% endif %}"
+                            alt="{{ product.name }}"
+                        >
+                    </div>
+
+                    {% for item in product.images.all %}
+                        <div class="swiper-slide">
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ product.name }}"
+                            >
+                        </div>
+                    {% endfor %}
+
+                </div>
+                <div class="swiper-scrollbar"></div>
+            </div>
+        {% endif %}
+
     </section>
 
     <section class="product-info">
@@ -38,4 +91,38 @@
             بازگشت به فروشگاه
         </mdui-button>
     </section>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <script>
+        const thumbsElement = document.querySelector('.product-thumbs');
+
+        const thumbsSwiper = thumbsElement
+            ? new Swiper(thumbsElement, {
+                slidesPerView: 'auto',
+                spaceBetween: 8,
+                watchSlidesProgress: true,
+                freeMode: true,
+                scrollbar: {
+                    el: thumbsElement.querySelector('.swiper-scrollbar'),
+                    draggable: true,
+                },
+            })
+            : null;
+
+        const galleryOptions = {
+            slidesPerView: 1,
+            spaceBetween: 16,
+        };
+
+        if (thumbsSwiper) {
+            galleryOptions.thumbs = {
+                swiper: thumbsSwiper,
+            };
+        }
+
+        new Swiper('.product-gallery', galleryOptions);
+    </script>
 {% endblock %}
