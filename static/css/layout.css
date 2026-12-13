@@ -69,7 +69,7 @@ body > footer {
     }
 }
 
-/* spit Layout */
+/* split Layout */
 
 main.page-layout-split {
     display: grid;
@@ -90,6 +90,7 @@ main.page-layout-split .product-media img {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: contain;
+    object-position: top;
 }
 main.page-layout-split .product-info {
     display: flex;

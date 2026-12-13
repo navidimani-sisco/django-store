@@ -1,18 +1,15 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block main_class %}page-layout-split{% endblock %}
 {% block main %}
     <section class="product-media">
-        {% if product.image %}
-            <img
-                src="{{ product.image.url }}"
-                alt="{{ product.name }}"
-            >
-        {% else %}
-            <p>تصویری برای این محصول ثبت نشده است.</p>
-        {% endif %}
+        <img
+            src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.png' %}{% endif %}"
+            alt="{{ product.name }}"
+        >
     </section>
 
     <section class="product-info">

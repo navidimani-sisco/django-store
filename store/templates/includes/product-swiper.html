@@ -1,3 +1,4 @@
+{% load static %}
         <div class="swiper product-swiper">
             <div class="swiper-wrapper">
                 {% for product in products %}
@@ -5,10 +6,10 @@
                         <mdui-card variant="outlined"
                             href="{% url 'store:product_detail' product.pk %}">
 
-                            {% if product.image %}
-                                <img src="{{ product.image.url }}"
-                                    alt="{{ product.name }}">
-                            {% endif %}
+                            <img
+                                src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.png' %}{% endif %}"
+                                alt="{{ product.name }}"
+                            >
 
                             <section>
                                 <h3>{{ product.name }}</h3>
