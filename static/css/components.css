@@ -6,13 +6,24 @@
     gap: 24px;
 }
 
+/* card swiper */
+/* EQUAL HEIGHT CARDS */
+.swiper .swiper-slide {
+    height: auto;
+}
+
+.swiper-slide mdui-card {
+    display: block;
+    height: 100%;
+}
+
 /* mdui card upgrade */
-.card-grid > mdui-card > img {
+mdui-card > img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
 
-.card-grid > mdui-card > section {
+mdui-card > section {
     padding: 12px;
 }

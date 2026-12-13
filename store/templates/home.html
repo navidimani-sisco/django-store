@@ -2,10 +2,95 @@
 
 {% block title %} صفحه اصلی {% endblock %}
 
-{% block main %}
-    <h1>به فروشگاه ما خوش آمدید</h1>
-    <p>این اولین صفحه مبتنی بر Django و mdui است.</p>
+{% block extra_head %}
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
 {% endblock %}
-{% block aside %}
-    <aside>aside</aside>
+
+{% block main %}
+    <section class="product-section">
+        <h2>جدیدترین محصولات</h2>
+
+        <div class="swiper product-swiper">
+            <div class="swiper-wrapper">
+                {% for product in latest_products %}
+                    <div class="swiper-slide">
+                        <mdui-card
+                            variant="outlined"
+                            href="{% url 'store:product_detail' product.pk %}"
+                        >
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% endif %}
+
+                            <section>
+                                <h3>{{ product.name }}</h3>
+                                <p>{{ product.description }}</p>
+                                <p>{{ product.price }} تومان</p>
+                                <mdui-button variant="filled">افزودن به سبد</mdui-button>
+                            </section>
+                        </mdui-card>
+                    </div>
+                {% empty %}
+                    <p>محصولی برای نمایش وجود ندارد.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="product-section">
+        <h2>ارزان‌ترین محصولات</h2>
+
+        <div class="swiper product-swiper">
+            <div class="swiper-wrapper">
+                {% for product in cheapest_products %}
+                    <div class="swiper-slide">
+                        <mdui-card
+                            variant="outlined"
+                            href="{% url 'store:product_detail' product.pk %}"
+                        >
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% endif %}
+
+                            <section>
+                                <h3>{{ product.name }}</h3>
+                                <p>{{ product.description }}</p>
+                                <p>{{ product.price }} تومان</p>
+                                <mdui-button variant="filled">افزودن به سبد</mdui-button>
+                            </section>
+                        </mdui-card>
+                    </div>
+                {% empty %}
+                    <p>محصولی برای نمایش وجود ندارد.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <script>
+        document.querySelectorAll('.product-swiper').forEach(element => {
+            new Swiper(element, {
+                slidesPerView: 1.2,
+                spaceBetween: 16,
+                breakpoints: {
+                    576: {
+                        slidesPerView: 2,
+                    },
+                    768: {
+                        slidesPerView: 3,
+                    },
+                    1024: {
+                        slidesPerView: 4,
+                    }
+                }
+            });
+        });
+    </script>
 {% endblock %}

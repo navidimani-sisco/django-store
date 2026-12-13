@@ -44,6 +44,7 @@ body > nav {
 body > main {
     grid-area: main;
     /* background-color: palevioletred; */
+    min-width: 0; /* otherwise problem with swiper */
 }
 body > aside {
     grid-area: aside;
