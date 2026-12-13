@@ -8,7 +8,33 @@
     <form method="post">
         {% csrf_token %}
 
-        {{ form.as_p }}
+        {{ form.errors }}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <mdui-text-field
+                label="{{ field.label }}"
+                name="{{ field.html_name }}"
+                type="{{ field.field.widget.input_type }}"
+                {% if field.field.widget.attrs.autocomplete %}
+                    autocomplete="{{ field.field.widget.attrs.autocomplete }}"
+                {% endif %}
+                {% if field.field.widget.input_type == 'password' %}
+                    toggle-password
+                {% endif %}
+                {% if field.field.required %}required{% endif %}
+                {% if field.errors %}
+                    error
+                    error-text="{{ field.errors.0 }}"
+                {% endif %}
+            >
+                {% if field.help_text %}
+                    <div slot="helper">
+                        {{ field.help_text }}
+                    </div>
+                {% endif %}
+            </mdui-text-field>
+        {% endfor %}
 
         <mdui-button type="submit">
             ثبت‌نام

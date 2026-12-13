@@ -60,3 +60,11 @@ mdui-card > img {
 mdui-card > section {
     padding: 12px;
 }
+
+
+/* FORMS */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
