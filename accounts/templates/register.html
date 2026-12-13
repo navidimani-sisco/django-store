@@ -15,6 +15,7 @@
             <mdui-text-field
                 label="{{ field.label }}"
                 name="{{ field.html_name }}"
+                value="{{ field.value|default_if_none:'' }}"
                 type="{{ field.field.widget.input_type }}"
                 {% if field.field.widget.attrs.autocomplete %}
                     autocomplete="{{ field.field.widget.attrs.autocomplete }}"
@@ -24,16 +25,18 @@
                 {% endif %}
                 {% if field.field.required %}required{% endif %}
                 {% if field.errors %}
-                    error
-                    error-text="{{ field.errors.0 }}"
+                    data-server-error="{{ field.errors.0 }}"
                 {% endif %}
             >
-                {% if field.help_text %}
-                    <div slot="helper">
-                        {{ field.help_text }}
-                    </div>
-                {% endif %}
-            </mdui-text-field>
+            
+                <span slot="helper">
+                        {% if field.errors %}
+                            {{ field.errors }}
+                        {% else %}
+                            {{ field.help_text }}
+                        {% endif %}
+                </span>
+        </mdui-text-field>
         {% endfor %}
 
         <mdui-button type="submit">
