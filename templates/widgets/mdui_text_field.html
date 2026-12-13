@@ -1,0 +1,24 @@
+<mdui-text-field
+    label="{{ field.label }}"
+    name="{{ field.html_name }}"
+    {% if field.value %}value="{{ field.value }}"{% endif %}
+    type="{{ field.field.widget.input_type }}"
+    {% if field.field.widget.attrs.autocomplete %}
+        autocomplete="{{ field.field.widget.attrs.autocomplete }}"
+    {% endif %}
+    {% if field.field.widget.input_type == 'password' %}
+        toggle-password
+    {% endif %}
+    {% if field.field.required %}required{% endif %}
+    {% if field.errors %}
+        data-server-error="{{ field.errors.0 }}"
+    {% endif %}
+>
+    <span slot="helper">
+        {% if field.errors %}
+            {{ field.errors.0 }}
+        {% else %}
+            {{ field.help_text }}
+        {% endif %}
+    </span>
+</mdui-text-field>
