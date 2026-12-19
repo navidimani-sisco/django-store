@@ -1,1 +1,10 @@
-<nav>nav</nav>
+<nav>    
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <mdui-button type="submit" variant="text">
+                خروج
+            </mdui-button>
+        </form>
+    {% endif %}
+</nav>

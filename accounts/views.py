@@ -6,6 +6,8 @@ from .models import Profile
 # Create your views here.
 
 def register(request):
+    if request.user.is_authenticated:
+        return redirect('/accounts/profile')
     if request.method == 'POST':
         # form = UserCreationForm(request.POST)
         form = RegistrationForm(request.POST, request.FILES)

@@ -1,4 +1,4 @@
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
 from django import forms
 from django.forms.boundfield import BoundField
@@ -10,6 +10,10 @@ class MduiBoundField(BoundField):
             return 'widgets/file_field.html'
 
         return 'widgets/mdui_text_field.html' # fields should be rendered by this template
+
+class MduiAuthenticationForm(AuthenticationForm):
+    
+    bound_field_class = MduiBoundField
 
 class RegistrationForm(UserCreationForm):
 

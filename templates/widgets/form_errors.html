@@ -1,0 +1,10 @@
+{% if form.non_field_errors %}
+    <div class="form-errors" role="alert">
+        <mdui-icon name="error_outline"></mdui-icon>
+        <div>
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
