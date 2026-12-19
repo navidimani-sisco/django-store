@@ -1,0 +1,45 @@
+/* MAIN NAV */
+.desktop-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.main-navigation form {
+    margin: 0;
+}
+
+.mobile-navigation {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .desktop-navigation {
+        display: none;
+    }
+
+    .mobile-navigation {
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* main drawer */
+.drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+}
+#main-drawer {
+    --size: 280px;
+}
+
+#main-drawer mdui-list {
+    padding: 8px;
+}
+
+#main-drawer mdui-list-item::part(icon) {
+    margin-inline-end: 8px;
+}

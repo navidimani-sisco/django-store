@@ -1,10 +1,150 @@
-<nav>    
-    {% if user.is_authenticated %}
-        <form method="post" action="{% url 'accounts:logout' %}">
-            {% csrf_token %}
-            <mdui-button type="submit" variant="text">
-                خروج
+<nav class="main-navigation desktop-navigation">
+        <mdui-button
+            href="{% url 'home' %}"
+            variant="{% if request.resolver_match.url_name == 'home' %}filled{% else %}text{% endif %}">
+            <mdui-icon slot="icon" name="home"></mdui-icon>
+            خانه
+        </mdui-button>
+
+        <mdui-button
+            href="{% url 'store:catalog' %}"
+            variant="{% if request.resolver_match.namespace == 'store' %}filled{% else %}text{% endif %}">
+            <mdui-icon slot="icon" name="store"></mdui-icon>
+            فروشگاه
+        </mdui-button>
+
+        {% if user.is_authenticated %}
+
+            <mdui-button
+                href="{% url 'accounts:profile' %}"
+                variant="{% if request.resolver_match.url_name == 'profile' %}filled{% else %}text{% endif %}">
+                <mdui-icon slot="icon" name="person"></mdui-icon>
+                پروفایل
             </mdui-button>
-        </form>
-    {% endif %}
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <mdui-button type="submit" variant="text">
+                    <mdui-icon slot="icon" name="logout"></mdui-icon>
+                    خروج
+                </mdui-button>
+            </form>
+
+        {% else %}
+
+            <mdui-button
+                href="{% url 'accounts:login' %}"
+                variant="{% if request.resolver_match.url_name == 'login' %}filled{% else %}text{% endif %}">
+                <mdui-icon slot="icon" name="login"></mdui-icon>
+                ورود
+            </mdui-button>
+
+            <mdui-button
+                href="{% url 'accounts:register' %}"
+                variant="{% if request.resolver_match.url_name == 'register' %}filled{% else %}text{% endif %}">
+                <mdui-icon slot="icon" name="person_add"></mdui-icon>
+                ثبت‌نام
+            </mdui-button>
+
+        {% endif %}
 </nav>
+
+
+<!-- Mobile navigation -->
+<nav class="main-navigation mobile-navigation">
+
+        <mdui-button id="navigation-toggle" variant="tonal">
+            <mdui-icon slot="icon" name="menu"></mdui-icon>
+            منو
+        </mdui-button>
+
+        <mdui-navigation-drawer
+            id="main-drawer"
+            placement="right"
+            modal
+            close-on-esc
+            close-on-overlay-click>
+
+            <div class="drawer-header">
+                <strong>منوی اصلی</strong>
+
+                <mdui-button
+                    icon
+                    variant="text"
+                    id="navigation-close">
+                    <mdui-icon name="close"></mdui-icon>
+                </mdui-button>
+            </div>
+
+            <mdui-list>
+
+                <mdui-list-item
+                    href="{% url 'home' %}"
+                    {% if request.resolver_match.url_name == 'home' %}active{% endif %}>
+                    <mdui-icon slot="icon" name="home"></mdui-icon>
+                    خانه
+                </mdui-list-item>
+
+                <mdui-list-item
+                    href="{% url 'store:catalog' %}"
+                    {% if request.resolver_match.namespace == 'store' %}active{% endif %}>
+                    <mdui-icon slot="icon" name="store"></mdui-icon>
+                    فروشگاه
+                </mdui-list-item>
+
+                {% if user.is_authenticated %}
+
+                    <mdui-list-item
+                        href="{% url 'accounts:profile' %}"
+                        {% if request.resolver_match.url_name == 'profile' %}active{% endif %}>
+                        <mdui-icon slot="icon" name="person"></mdui-icon>
+                        پروفایل
+                    </mdui-list-item>
+
+                    <mdui-divider></mdui-divider>
+
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <mdui-list-item
+                            icon="logout"
+                            onclick="this.closest('form').requestSubmit()">
+                            خروج
+                        </mdui-list-item>
+                    </form>
+
+                {% else %}
+
+                    <mdui-list-item
+                        href="{% url 'accounts:login' %}"
+                        {% if request.resolver_match.url_name == 'login' %}active{% endif %}>
+                        <mdui-icon slot="icon" name="login"></mdui-icon>
+                        ورود
+                    </mdui-list-item>
+
+                    <mdui-list-item
+                        href="{% url 'accounts:register' %}"
+                        {% if request.resolver_match.url_name == 'register' %}active{% endif %}>
+                        <mdui-icon slot="icon" name="person_add"></mdui-icon>
+                        ثبت‌نام
+                    </mdui-list-item>
+
+                {% endif %}
+
+            </mdui-list>
+
+        </mdui-navigation-drawer>
+</nav>
+
+<script>
+    const drawer = document.querySelector('#main-drawer');
+
+    document.querySelector('#navigation-toggle').addEventListener(
+        'click',
+        () => drawer.open = true
+    );
+
+    document.querySelector('#navigation-close').addEventListener(
+        'click',
+        () => drawer.open = false
+    );
+</script>

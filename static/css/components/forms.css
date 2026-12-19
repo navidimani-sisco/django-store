@@ -1,0 +1,64 @@
+/* FORMS */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* form errors */
+.form-errors {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin-block-end: 20px;
+
+    color: rgb(var(--mdui-color-on-error-container));
+    background-color: rgb(var(--mdui-color-error-container));
+
+    border-radius: var(--mdui-shape-corner-medium);
+}
+
+.form-errors mdui-icon {
+    flex-shrink: 0;
+    font-size: 24px;
+}
+
+.form-errors p {
+    margin: 0;
+}
+
+.form-errors p + p {
+    margin-block-start: 6px;
+}
+
+/* Form File Field */
+.file-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-field input[type="file"] {
+    width: 100%;
+}
+
+.file-field input[type="file"]::file-selector-button {
+    padding: 8px 16px;
+    margin-inline-end: 12px;
+    border: 0;
+    border-radius: var(--mdui-shape-corner-medium);
+    background: rgb(var(--mdui-color-primary));
+    color: rgb(var(--mdui-color-on-primary));
+    cursor: pointer;
+}
+
+.file-field-helper {
+    font-size: 0.85rem;
+    color: var(--mdui-color-on-surface-variant);
+}
+
+.file-field-error {
+    font-size: 0.85rem;
+    color: rgb(var(--mdui-color-error));
+}

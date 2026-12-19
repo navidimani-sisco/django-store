@@ -1,0 +1,61 @@
+/* card grid */ 
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+/* card swiper */
+/* EQUAL HEIGHT CARDS */
+.swiper .swiper-slide {
+    height: auto;
+}
+
+.swiper-slide mdui-card {
+    display: block;
+    height: 100%;
+}
+/* SWIPER NAV BUTTONS */
+.swiper {
+    --swiper-navigation-size: 44px;
+    --swiper-navigation-top-offset: 50%;
+    --swiper-navigation-sides-offset: 12px;
+    --swiper-navigation-color: rgb(var(--mdui-color-on-primary-container));
+}
+.swiper .swiper-button-prev,
+.swiper .swiper-button-next {
+    overflow: hidden;
+    width: 52px;
+    height: 52px;
+    /* border: 1px solid black; */
+    border-radius: 50%;
+    opacity: 1;
+    background-color: rgb(var(--mdui-color-primary-container));
+}
+.swiper .swiper-button-disabled {
+    pointer-events: auto !important; /* get click event, even when disabled */
+    cursor: default;
+}
+
+.product-thumbs .swiper-scrollbar {
+    position: relative;
+    margin-top: 12px;
+    height: 4px;
+    background: rgb(var(--mdui-color-surface-variant));
+}
+
+.product-thumbs .swiper-scrollbar-drag {
+    background: rgb(var(--mdui-color-primary));
+    cursor: grab;
+}
+
+/* mdui card upgrade */
+mdui-card > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+mdui-card > section {
+    padding: 12px;
+}
