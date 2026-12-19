@@ -38,3 +38,26 @@ class RegistrationForm(UserCreationForm):
             'last_name',
             'email',
         )
+
+class ProfileForm(forms.ModelForm):
+    bound_field_class = MduiBoundField
+
+    phone = forms.CharField(
+        max_length=20,
+        required=False,
+        label='شماره موبایل'
+    )
+
+    image = forms.ImageField(
+        required=False,
+        label='تصویر پروفایل'
+    )
+
+    class Meta:
+        model = User
+        fields = (
+            'first_name',
+            'last_name',
+            'email',
+        )
+        

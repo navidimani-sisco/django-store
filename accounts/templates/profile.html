@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}پروفایل کاربری{% endblock %}
+
+{% block main_class %}profile-page{% endblock %}
+
+{% block main %}
+    <h1>پروفایل کاربری</h1>
+
+    <mdui-card variant="outlined" class="profile-card">
+
+        {% if edit_mode %}
+
+            <h2>ویرایش پروفایل</h2>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    {{ field.as_field_group }}
+                {% endfor %}
+
+                {% if profile.image %}
+                    <div class="profile-current-image">
+                        <span>تصویر فعلی:</span>
+                        <mdui-avatar
+                            src="{{ profile.image.url }}"
+                            label="{{ request.user.username }}">
+                        </mdui-avatar>
+                    </div>
+                {% endif %}
+                
+                <mdui-button type="submit">
+                    ذخیره تغییرات
+                </mdui-button>
+
+                <mdui-button
+                    variant="text"
+                    href="{% url 'accounts:profile' %}">
+                    انصراف
+                </mdui-button>
+            </form>
+
+        {% else %}
+
+            <div class="profile-header">
+                {% if profile.image %}
+                    <mdui-avatar
+                        src="{{ profile.image.url }}"
+                        label="{{ request.user.username }}">
+                    </mdui-avatar>
+                {% else %}
+                    <mdui-avatar label="{{ request.user.username }}">
+                        {{ request.user.username|first|upper }}
+                    </mdui-avatar>
+                {% endif %}
+
+                <div>
+                    <h2>
+                        {% if request.user.get_full_name %}
+                            {{ request.user.get_full_name }}
+                        {% else %}
+                            {{ request.user.username }}
+                        {% endif %}
+                    </h2>
+                    <p>@{{ request.user.username }}</p>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <div>
+                    <span>نام</span>
+                    <strong>{{ request.user.first_name|default:"—" }}</strong>
+                </div>
+
+                <div>
+                    <span>نام خانوادگی</span>
+                    <strong>{{ request.user.last_name|default:"—" }}</strong>
+                </div>
+
+                <div>
+                    <span>ایمیل</span>
+                    <strong>{{ request.user.email|default:"—" }}</strong>
+                </div>
+
+                <div>
+                    <span>شماره موبایل</span>
+                    <strong>{{ profile.phone|default:"—" }}</strong>
+                </div>
+                
+            <mdui-button
+                variant="outlined"
+                href="{% url 'accounts:profile' %}?edit=1">
+                <mdui-icon slot="icon" name="edit"></mdui-icon>
+                ویرایش پروفایل
+            </mdui-button>
+            </div>
+            
+        {% endif %}
+
+    </mdui-card>
+{% endblock %}
