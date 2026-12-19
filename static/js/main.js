@@ -4,8 +4,14 @@ function applyServerErrors() {
     customElements.whenDefined('mdui-text-field').then(() => {
         document.querySelectorAll('mdui-text-field[data-server-error]')
             .forEach(field => {
-                field.setCustomValidity(field.dataset.serverError);
+                const error = field.dataset.serverError;
+
+                field.setCustomValidity(error);
                 field.reportValidity();
+
+                field.addEventListener('input', () => {
+                    field.setCustomValidity('');
+                });
             });
     });
 }
