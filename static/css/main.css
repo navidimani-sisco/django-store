@@ -4,9 +4,17 @@
 /* Global styles */
 
 :root {
-    color-scheme: light;
+    color-scheme: dark;
 }
-
+body{
+    background: rgb(var(--mdui-color-background));
+    color: rgb(var(--mdui-color-on-background));
+}
+.product-section:nth-child(even){
+    background: rgb(var(--mdui-color-tertiary-container));
+    color: rgb(var(--mdui-color-on-tertiary-container));
+    border-radius: var(--mdui-shape-corner-small)
+}
 * {
     box-sizing: border-box;
 }

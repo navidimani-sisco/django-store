@@ -1,6 +1,13 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa-IR" dir="rtl">
+<html
+    lang="fa"
+    dir="rtl"
+    {% if site_settings %}
+        data-primary-color="{{ site_settings.primary_color }}"
+        data-secondary-color="{{ site_settings.secondary_color }}"
+    {% endif %}
+>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,6 +53,7 @@
         defer
     ></script>
     
+    <script src="{% static 'js/site-theme.js' %}" defer></script>
     <!-- Project JS -->
     <script src="{% static 'js/main.js' %}"></script>
 
