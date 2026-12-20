@@ -1,1 +1,30 @@
-<header>header</header>
+<header class="site-header">
+
+    <div class="header-navigation">
+        <mdui-button id="navigation-toggle" variant="tonal">
+            <mdui-icon slot="icon" name="menu"></mdui-icon>
+            منو
+        </mdui-button>
+    </div>
+
+    <a href="{% url 'home' %}" class="site-brand">
+
+        {% if site_settings and site_settings.logo %}
+            <img src="{{ site_settings.logo.url }}"
+                 alt="{{ site_settings.site_name }}">
+        {% endif %}
+
+        <div class="site-brand-info">
+            {% if site_settings %}
+                <strong>{{ site_settings.site_name }}</strong>
+                {% if site_settings.site_slogan %}
+                    <span>{{ site_settings.site_slogan }}</span>
+                {% endif %}
+            {% else %}
+                <strong>نام سایت</strong>
+            {% endif %}
+        </div>
+
+    </a>
+
+</header>

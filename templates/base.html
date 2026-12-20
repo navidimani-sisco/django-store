@@ -6,7 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>فروشگاه نمونه |{% block title %}{% endblock %}</title>
-
+    
+    {% if site_settings and site_settings.favicon %}
+        <link rel="icon" href="{{ site_settings.favicon.url }}">
+    {% endif %}
+    
     <!-- mdui CSS -->
     <link
         rel="stylesheet"
